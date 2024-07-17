@@ -14,7 +14,7 @@
     "lint": "eslint . --ext .tsx,.ts",
     "lint:fix": "eslint --fix . --ext .tsx,.ts",
     "fix:dep": "expo-cli doctor --fix-dependencies",
-    "format": "prettier --write './**/*.{js,ts,tsx}' --config ./.prettierrc.js",
+    "format": "prettier --write \"./**/*.{js,ts,tsx}\" --config ./.prettierrc.js",
     "typecheck": "tsc"
   },
   "dependencies": {

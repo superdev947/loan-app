@@ -12,7 +12,7 @@
       "screens/*": ["screens/*"],
       "socket/*": ["socket/*"],
       "types/*": ["types/*"],
-      "hooks/*": ["hooks/*"],
+      "hooks/*": ["hooks/*"]
     }
   }
 }
