@@ -1,173 +1,226 @@
-# React Native Base App
+# Loan App
 
-## Main libraries
+A comprehensive React Native mobile application built with Expo for loan management, featuring KYC verification, e-signing, loan eligibility checking, and repayment tracking.
 
-- [React Native](https://reactnative.dev/)
-- [Expo](https://expo.dev/)
-- [React Navigation](https://reactnavigation.org/)
-- [Native Base](https://nativebase.io/)
-- [Redux(toolkit)](https://redux-toolkit.js.org/)
+## 📱 Features
 
-## Example of an app using this template
+- **Authentication & Authorization**
+  - User sign-up and sign-in
+  - Password recovery and reset
+  - OTP verification with automatic SMS reading
+  - Secure session management with Redux Persist
 
-https://github.com/qlawmarq/pokemon-sv-clock
+- **KYC (Know Your Customer)**
+  - Aadhaar verification
+  - PAN card verification
+  - Address verification
+  - Reference information collection
+  - Document image capture and upload
 
-## API Server & DB Server
+- **Loan Management**
+  - Loan eligibility checking
+  - Browse available loan offers
+  - Apply for loans
+  - Real-time loan status tracking
+  - Repayment management
 
-If you need API and DB server, please clone from the following:  
-https://github.com/qlawmarq/fastapi-mysql-docker
+- **Account Management**
+  - User profile editing
+  - Bank account details
+  - Transaction history
 
-## Development
+- **E-Signature**
+  - Digital document signing
+  - Secure signature capture
 
-This app are using `Expo CLI`, and it will be install in your local `node_modules`.
+- **Additional Features**
+  - Dark/Light theme support
+  - Real-time socket.io integration
+  - Face detection for verification
+  - Camera and media library access
+  - Responsive UI with Native Base
 
-Minimum setup for development is just following commands:
+## 🛠️ Tech Stack
 
+- **Framework:** React Native with Expo (SDK 49)
+- **Language:** TypeScript
+- **Navigation:** React Navigation 6
+- **State Management:** Redux Toolkit with Redux Persist
+- **UI Library:** Native Base
+- **HTTP Client:** Axios
+- **Real-time:** Socket.io Client
+- **Storage:** AsyncStorage
+- **Camera/Media:** Expo Camera, Image Picker, Media Library
+- **Other:** React Native Reanimated, Gesture Handler
+
+## 📋 Prerequisites
+
+- Node.js (v14 or higher)
+- npm or yarn
+- Expo CLI
+- iOS Simulator (for iOS development) or Android Studio (for Android development)
+- EAS CLI (for builds and updates)
+
+## 🚀 Getting Started
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm i
-npm run start
+git clone <repository-url>
+cd loan-app
 ```
 
-Now you are ready to develop your app, and you can check your app in a web browser or in the simulator of iOS/Android OS.
-
-Please check here for deatils:
-
-- https://reactnative.dev/docs/environment-setup
-- https://docs.expo.dev/get-started/installation/
-
-## Building Native App
-
-This app is using EAS Build for distribution.
-
-EAS Build is a hosted service for building app binaries for your Expo and React Native projects.
-
-Also, this app includes the EAS CLI as a dependency, so you can build it by just entering commands.
-
+2. Install dependencies:
 ```bash
-npm run build:android
-npm run build:ios
+npm install
 ```
 
-Please check following for more details:
+3. Configure environment variables (create necessary config files if needed)
 
-- https://docs.expo.dev/build/introduction/
+### Development
+
+Start the development server:
+
+```bash
+npm run dev
+# or
+npm start
+```
+
+Run on specific platforms:
+
+```bash
+# Android
+npm run android
+
+# iOS
+npm run ios
+
+# Web
+npm run web
+```
+
+### Production
+
+Start in production mode:
+
+```bash
+npm run start:production
+```
+
+## 📁 Project Structure
+
+```
+loan-app/
+├── src/
+│   ├── assets/           # Images and static assets
+│   ├── components/       # Reusable components
+│   │   ├── GradientButton.tsx
+│   │   ├── Header.tsx
+│   │   └── PaginationItem.tsx
+│   ├── config/           # Configuration files
+│   ├── hooks/            # Custom React hooks
+│   ├── lib/              # Core libraries and utilities
+│   │   ├── api/          # API endpoints and models
+│   │   │   ├── auth/
+│   │   │   ├── kyc/
+│   │   │   └── loan/
+│   │   ├── axios/        # HTTP client configuration
+│   │   ├── redux/        # Redux store and reducers
+│   │   ├── storage/      # Storage utilities
+│   │   └── theme/        # Theme configuration
+│   ├── navigation/       # Navigation setup
+│   │   ├── Client.tsx    # Authenticated user navigation
+│   │   ├── Guest.tsx     # Guest user navigation
+│   │   └── types.tsx     # Navigation types
+│   ├── plugins/          # Expo plugins
+│   ├── screens/          # Application screens
+│   │   ├── Auth/         # Authentication screens
+│   │   ├── KYC/          # KYC verification screens
+│   │   ├── Loan/         # Loan management screens
+│   │   ├── Home/         # Home screen
+│   │   ├── Account/      # Account management
+│   │   ├── ESign/        # E-signature screen
+│   │   ├── Offers/       # Loan offers screen
+│   │   └── RePayment/    # Repayment screens
+│   ├── socket/           # Socket.io configuration
+│   ├── types/            # TypeScript type definitions
+│   └── utils/            # Utility functions
+├── App.tsx               # Root component
+├── app.json              # Expo configuration
+├── package.json          # Dependencies and scripts
+└── tsconfig.json         # TypeScript configuration
+```
+
+## 🔧 Available Scripts
+
+- `npm run dev` - Start development server
+- `npm start` - Start Expo dev client
+- `npm run android` - Run on Android
+- `npm run ios` - Run on iOS
+- `npm run web` - Run on web
+- `npm run lint` - Run ESLint
+- `npm run lint:fix` - Fix ESLint errors
+- `npm run format` - Format code with Prettier
+- `npm run typecheck` - Run TypeScript type checking
+- `npm test` - Run tests
+- `npm run publish` - Publish EAS update
+
+## 🔐 Permissions
 
 ### Android
-
-```bash
-npm run login
-npm run build:android
-npm run submit:android
-```
+- READ_EXTERNAL_STORAGE
+- WRITE_EXTERNAL_STORAGE
+- ACCESS_MEDIA_LOCATION
+- RECORD_AUDIO
+- READ_SMS
+- RECEIVE_SMS
 
 ### iOS
+- NSPhotoLibraryUsageDescription
+- NSPhotoLibraryAddUsageDescription
+- Camera access
+- Media library access
 
+## 🎨 Theming
+
+The app supports both light and dark modes, automatically adapting to the system preference. Theme configuration can be found in `src/lib/theme/`.
+
+## 🔄 State Management
+
+Redux Toolkit is used for state management with the following features:
+- Persistent authentication state
+- Type-safe selectors and dispatchers
+- AsyncStorage integration for data persistence
+
+## 📡 API Integration
+
+API endpoints are organized by feature:
+- **Auth:** Sign-in, sign-up, password management
+- **KYC:** Document verification endpoints
+- **Loan:** Loan applications, offers, and repayment
+
+## 📱 Build & Deployment
+
+This project uses EAS (Expo Application Services) for building and deployment.
+
+Build the app:
 ```bash
-npm run login
-npm run build:ios
-npm run submit:ios
+eas build --platform android
+# or
+eas build --platform ios
 ```
 
-## Building Web App
-
+Publish updates:
 ```bash
-npm run build:web
+npm run publish
 ```
 
-Please check following for more details:
+## 🤝 Contributing
 
-- https://docs.expo.dev/distribution/publishing-websites/
-
-## Guide
-
-### Expo
-
-This app is using Expo to make your development easier and faster.
-Also it make easily publish testing app with using Expo.
-
-For more informations, please check [Expo.dev](https://docs.expo.dev/).
-
-### Configuration
-
-You can set the name of the app, version, permissions, etc. through `app.json`.
-
-https://docs.expo.dev/versions/latest/config/app/
-
-### State/Storage
-
-This app are using [Redux(toolkit)](https://redux-toolkit.js.org/) for state management, and [Redux Persist](https://github.com/rt2zz/redux-persist) for persisting store's state when app reload.  
-And also using [Async Storage](https://react-native-async-storage.github.io/async-storage/) for data storage.
-
-Here is an example case of getting stored data:
-
-```ts
-// state(redux)
-import { useSelector } from 'react-redux';
-import { RootState } from '../lib/redux/store';
-
-// get user & token from redux
-const { user, token } = useSelector((state: RootState) => state.auth);
-```
-
-### Theme
-
-The theme settings of the app can be changed in `theme.ts`.  
-You can customize color schema, style of component, font style, and more.
-
-Learn more about extending/customizing theme:
-
-- https://docs.nativebase.io/default-theme
-- https://docs.nativebase.io/customizing-theme
-- https://docs.nativebase.io/customizing-components
-- https://docs.nativebase.io/utility-props#style-props
-- https://reactnavigation.org/docs/themes/
-
-Regarding dark mode and light mode, basically, it automatically sets by user's enviroment.  
-However, it is also possible to set them manually:
-
-```ts
-import { theme } from './theme';
-const mode = useColorScheme();
-// you can set `dark` or `light` instead of system mode
-theme.config.initialColorMode = mode;
-```
-
-The color theme for the component will also be set automatically, but you can customize them manually:
-
-```tsx
-<View
-  _light={{
-    borderColor: 'light.border',
-  }}
-  _dark={{
-    borderColor: 'dark.border',
-  }}
-/>
-```
-
-### Navigation
-
-You can setup routing inside of `navigation` folder.  
-For more information, Please check [React Navigation](https://reactnavigation.org/) website.
-
-### External API calling
-
-This app are using [Axios](https://axios-http.com/) for API calling.
-The configuration of axios is inside of `lib/axios` folder.
-
-Already, there is some example of authentification api.
-Of course, you can add your own api in `lib/axios`.
-
-### Icon
-
-You can explore the built-in icon families and icons on the web at following:
-
-- https://icons.expo.fyi/
-
-```ts
-import { Icon } from 'native-base';
-import { Feather } from '@expo/vector-icons';
-export default function Example() {
-  return <Icon as={Feather} name="message-square" size="sm" />;
-}
-```
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
